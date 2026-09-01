@@ -1,0 +1,17 @@
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\bin\Debug\net10.0\Entitys.deps.json
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\bin\Debug\net10.0\Entitys.dll
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\bin\Debug\net10.0\Entitys.pdb
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\obj\Debug\net10.0\Entitys.GeneratedMSBuildEditorConfig.editorconfig
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\obj\Debug\net10.0\Entitys.AssemblyInfoInputs.cache
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\obj\Debug\net10.0\Entitys.AssemblyInfo.cs
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\obj\Debug\net10.0\Entitys.csproj.CoreCompileInputs.cache
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\obj\Debug\net10.0\Entitys.dll
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\obj\Debug\net10.0\refint\Entitys.dll
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\obj\Debug\net10.0\Entitys.pdb
+C:\Univer\Riot\Laba1\DistributedSystem\Server\Entitys\obj\Debug\net10.0\ref\Entitys.dll
+C:\Univer\Riot\Laba1\DistributedSystem\.verify\server\Entitys.deps.json
+C:\Univer\Riot\Laba1\DistributedSystem\.verify\server\Entitys.dll
+C:\Univer\Riot\Laba1\DistributedSystem\.verify\server\Entitys.pdb
+C:\Univer\Riot\Laba1\DistributedSystem\.verify\server100\Entitys.deps.json
+C:\Univer\Riot\Laba1\DistributedSystem\.verify\server100\Entitys.dll
+C:\Univer\Riot\Laba1\DistributedSystem\.verify\server100\Entitys.pdb

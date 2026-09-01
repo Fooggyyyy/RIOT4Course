@@ -1,0 +1,426 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\server\\controllers\\deliveriescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|solutionrelative:server\\controllers\\deliveriescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\server\\services\\databaseseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|solutionrelative:server\\services\\databaseseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\server\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|solutionrelative:server\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\server\\services\\loggingdeliveryeventpublisher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|solutionrelative:server\\services\\loggingdeliveryeventpublisher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\config\\orderconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\config\\orderconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\config\\deliveryconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\config\\deliveryconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\config\\customerconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\config\\customerconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\config\\courierconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\config\\courierconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\businesslogic\\ideliveryeventpublisher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\businesslogic\\ideliveryeventpublisher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\businesslogic\\deliveryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\businesslogic\\deliveryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\businesslogic\\events\\deliverystarted.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\businesslogic\\events\\deliverystarted.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\businesslogic\\events\\ordercreated.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\businesslogic\\events\\ordercreated.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\businesslogic\\events\\deliverycompleted.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\businesslogic\\events\\deliverycompleted.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\businesslogic\\events\\courierassigned.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\businesslogic\\events\\courierassigned.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\businesslogic\\events\\ideliveryevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\businesslogic\\events\\ideliveryevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\entitys\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|solutionrelative:entitys\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\entitys\\location.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|solutionrelative:entitys\\location.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\entitys\\deliverystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|solutionrelative:entitys\\deliverystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\entitys\\delivery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|solutionrelative:entitys\\delivery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\entitys\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|solutionrelative:entitys\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\entitys\\courier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E989E30-A149-480C-9C6C-C5CDF2DB4A4C}|Entitys\\Entitys.csproj|solutionrelative:entitys\\courier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\server\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3461765F-60A1-21BC-764E-FC799869FE2F}|Server\\Server.csproj|solutionrelative:server\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\server\\infastructure\\config\\locationconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CF14D6-CA05-4E83-9D71-8F0268BCD77A}|Infastructure\\Infastructure.csproj|solutionrelative:infastructure\\config\\locationconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 11,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\Program.cs",
+              "RelativeDocumentMoniker": "Server\\Program.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\Program.cs",
+              "RelativeToolTip": "Server\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:42:28.495Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "DeliveryStarted.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\DeliveryStarted.cs",
+              "RelativeDocumentMoniker": "Infastructure\\BusinessLogic\\Events\\DeliveryStarted.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\DeliveryStarted.cs",
+              "RelativeToolTip": "Infastructure\\BusinessLogic\\Events\\DeliveryStarted.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:28:00.926Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "DeliveryService.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\DeliveryService.cs",
+              "RelativeDocumentMoniker": "Infastructure\\BusinessLogic\\DeliveryService.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\DeliveryService.cs",
+              "RelativeToolTip": "Infastructure\\BusinessLogic\\DeliveryService.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAwwAgAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:56.961Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IDeliveryEventPublisher.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\IDeliveryEventPublisher.cs",
+              "RelativeDocumentMoniker": "Infastructure\\BusinessLogic\\IDeliveryEventPublisher.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\IDeliveryEventPublisher.cs",
+              "RelativeToolTip": "Infastructure\\BusinessLogic\\IDeliveryEventPublisher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAQAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:56.327Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "LoggingDeliveryEventPublisher.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\Services\\LoggingDeliveryEventPublisher.cs",
+              "RelativeDocumentMoniker": "Server\\Services\\LoggingDeliveryEventPublisher.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\Services\\LoggingDeliveryEventPublisher.cs",
+              "RelativeToolTip": "Server\\Services\\LoggingDeliveryEventPublisher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:42:21.824Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CourierConfiguration.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\CourierConfiguration.cs",
+              "RelativeDocumentMoniker": "Infastructure\\Config\\CourierConfiguration.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\CourierConfiguration.cs",
+              "RelativeToolTip": "Infastructure\\Config\\CourierConfiguration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:48.255Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CustomerConfiguration.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\CustomerConfiguration.cs",
+              "RelativeDocumentMoniker": "Infastructure\\Config\\CustomerConfiguration.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\CustomerConfiguration.cs",
+              "RelativeToolTip": "Infastructure\\Config\\CustomerConfiguration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:49.47Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DeliveryConfiguration.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\DeliveryConfiguration.cs",
+              "RelativeDocumentMoniker": "Infastructure\\Config\\DeliveryConfiguration.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\DeliveryConfiguration.cs",
+              "RelativeToolTip": "Infastructure\\Config\\DeliveryConfiguration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:51.442Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "OrderConfiguration.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\OrderConfiguration.cs",
+              "RelativeDocumentMoniker": "Infastructure\\Config\\OrderConfiguration.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\OrderConfiguration.cs",
+              "RelativeToolTip": "Infastructure\\Config\\OrderConfiguration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:53.887Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Context.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Context.cs",
+              "RelativeDocumentMoniker": "Infastructure\\Context.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Context.cs",
+              "RelativeToolTip": "Infastructure\\Context.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:33.907Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DatabaseSeeder.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\Services\\DatabaseSeeder.cs",
+              "RelativeDocumentMoniker": "Server\\Services\\DatabaseSeeder.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\Services\\DatabaseSeeder.cs",
+              "RelativeToolTip": "Server\\Services\\DatabaseSeeder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:42:17.351Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DeliveriesController.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\Controllers\\DeliveriesController.cs",
+              "RelativeDocumentMoniker": "Server\\Controllers\\DeliveriesController.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\Controllers\\DeliveriesController.cs",
+              "RelativeToolTip": "Server\\Controllers\\DeliveriesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:41:36.647Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "OrderCreated.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\OrderCreated.cs",
+              "RelativeDocumentMoniker": "Infastructure\\BusinessLogic\\Events\\OrderCreated.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\OrderCreated.cs",
+              "RelativeToolTip": "Infastructure\\BusinessLogic\\Events\\OrderCreated.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T20:56:36.411Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "DeliveryCompleted.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\DeliveryCompleted.cs",
+              "RelativeDocumentMoniker": "Infastructure\\BusinessLogic\\Events\\DeliveryCompleted.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\DeliveryCompleted.cs",
+              "RelativeToolTip": "Infastructure\\BusinessLogic\\Events\\DeliveryCompleted.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:27:59.974Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CourierAssigned.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\CourierAssigned.cs",
+              "RelativeDocumentMoniker": "Infastructure\\BusinessLogic\\Events\\CourierAssigned.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\CourierAssigned.cs",
+              "RelativeToolTip": "Infastructure\\BusinessLogic\\Events\\CourierAssigned.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:24:37.185Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IDeliveryEvent.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\IDeliveryEvent.cs",
+              "RelativeDocumentMoniker": "Infastructure\\BusinessLogic\\Events\\IDeliveryEvent.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\BusinessLogic\\Events\\IDeliveryEvent.cs",
+              "RelativeToolTip": "Infastructure\\BusinessLogic\\Events\\IDeliveryEvent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:28:02.238Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Order.cs",
+              "RelativeDocumentMoniker": "Entitys\\Order.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Order.cs",
+              "RelativeToolTip": "Entitys\\Order.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:16.02Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Location.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Location.cs",
+              "RelativeDocumentMoniker": "Entitys\\Location.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Location.cs",
+              "RelativeToolTip": "Entitys\\Location.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:15.113Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "DeliveryStatus.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\DeliveryStatus.cs",
+              "RelativeDocumentMoniker": "Entitys\\DeliveryStatus.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\DeliveryStatus.cs",
+              "RelativeToolTip": "Entitys\\DeliveryStatus.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAwwAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:13.319Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Delivery.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Delivery.cs",
+              "RelativeDocumentMoniker": "Entitys\\Delivery.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Delivery.cs",
+              "RelativeToolTip": "Entitys\\Delivery.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:16.799Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Customer.cs",
+              "RelativeDocumentMoniker": "Entitys\\Customer.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Customer.cs",
+              "RelativeToolTip": "Entitys\\Customer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:11.857Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Courier.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Courier.cs",
+              "RelativeDocumentMoniker": "Entitys\\Courier.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Entitys\\Courier.cs",
+              "RelativeToolTip": "Entitys\\Courier.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:09.494Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "LocationConfiguration.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\LocationConfiguration.cs",
+              "RelativeDocumentMoniker": "Infastructure\\Config\\LocationConfiguration.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Infastructure\\Config\\LocationConfiguration.cs",
+              "RelativeToolTip": "Infastructure\\Config\\LocationConfiguration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T15:46:53.17Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\appsettings.json",
+              "RelativeDocumentMoniker": "Server\\appsettings.json",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Server\\Server\\appsettings.json",
+              "RelativeToolTip": "Server\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-09-01T19:33:57.282Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

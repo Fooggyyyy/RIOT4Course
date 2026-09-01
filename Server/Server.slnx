@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Entitys/Entitys.csproj" Id="7e989e30-a149-480c-9c6c-c5cdf2db4a4c" />
+  <Project Path="Infastructure/Infastructure.csproj" Id="e0cf14d6-ca05-4e83-9d71-8f0268bcd77a" />
+  <Project Path="Server/Server.csproj" />
+</Solution>

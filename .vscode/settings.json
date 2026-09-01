@@ -1,0 +1,18 @@
+{
+    "editor.fontSize": 14,
+    
+    "files.exclude": {
+        "**/.dotnet-cli": true,
+        "**/.verify": true,
+        
+        "**/bin": true,
+        "**/obj": true,
+        "**/.vs": true,
+        
+        "**/node_modules": true,
+        "**/.pnpm-store": true,
+        
+        "**/.git": true,
+        "**/.DS_Store": true
+    }
+}

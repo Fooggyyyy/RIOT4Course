@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "dgSpecHash": "ZKnHZtA2bJ4=",
+  "success": true,
+  "projectFilePath": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client.Tests\\Client.Tests.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.applicationinsights\\2.23.0\\microsoft.applicationinsights.2.23.0.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.codecoverage\\18.9.0\\microsoft.codecoverage.18.9.0.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.net.test.sdk\\18.9.0\\microsoft.net.test.sdk.18.9.0.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.testing.extensions.telemetry\\2.3.3\\microsoft.testing.extensions.telemetry.2.3.3.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.testing.extensions.trxreport.abstractions\\2.3.3\\microsoft.testing.extensions.trxreport.abstractions.2.3.3.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.testing.extensions.vstestbridge\\2.3.3\\microsoft.testing.extensions.vstestbridge.2.3.3.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.testing.platform\\2.3.3\\microsoft.testing.platform.2.3.3.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.testing.platform.msbuild\\2.3.3\\microsoft.testing.platform.msbuild.2.3.3.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.testplatform.objectmodel\\18.9.0\\microsoft.testplatform.objectmodel.18.9.0.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\microsoft.testplatform.testhost\\18.9.0\\microsoft.testplatform.testhost.18.9.0.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\mstest.analyzers\\4.3.3\\mstest.analyzers.4.3.3.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\mstest.testadapter\\4.3.3\\mstest.testadapter.4.3.3.nupkg.sha512",
+    "C:\\Users\\Host\\.nuget\\packages\\mstest.testframework\\4.3.3\\mstest.testframework.4.3.3.nupkg.sha512"
+  ],
+  "logs": []
+}

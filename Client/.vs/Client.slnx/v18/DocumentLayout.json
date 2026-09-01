@@ -1,0 +1,122 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\client\\client\\deliveryapiclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|solutionrelative:client\\deliveryapiclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\client\\client\\requestbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|solutionrelative:client\\requestbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\client\\client\\responsehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|solutionrelative:client\\responsehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\client\\client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|solutionrelative:client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\client\\client\\deliveryoperation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE7EEA74-2FE0-136F-D797-854FD87E022A}|Client\\Client.csproj|solutionrelative:client\\deliveryoperation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09005114-1244-2780-10A6-BCBA03598CE8}|Client.Tests\\Client.Tests.csproj|c:\\univer\\riot\\laba1\\distributedsystem\\client\\client.tests\\deliveryapiclienttests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09005114-1244-2780-10A6-BCBA03598CE8}|Client.Tests\\Client.Tests.csproj|solutionrelative:client.tests\\deliveryapiclienttests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\Program.cs",
+              "RelativeDocumentMoniker": "Client\\Program.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\Program.cs",
+              "RelativeToolTip": "Client\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABkAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T21:06:44.125Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DeliveryApiClientTests.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client.Tests\\DeliveryApiClientTests.cs",
+              "RelativeDocumentMoniker": "Client.Tests\\DeliveryApiClientTests.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client.Tests\\DeliveryApiClientTests.cs",
+              "RelativeToolTip": "Client.Tests\\DeliveryApiClientTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAABbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:42:44.394Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ResponseHandler.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\ResponseHandler.cs",
+              "RelativeDocumentMoniker": "Client\\ResponseHandler.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\ResponseHandler.cs",
+              "RelativeToolTip": "Client\\ResponseHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:42:41.693Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RequestBuilder.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\RequestBuilder.cs",
+              "RelativeDocumentMoniker": "Client\\RequestBuilder.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\RequestBuilder.cs",
+              "RelativeToolTip": "Client\\RequestBuilder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:42:41.034Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DeliveryOperation.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\DeliveryOperation.cs",
+              "RelativeDocumentMoniker": "Client\\DeliveryOperation.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\DeliveryOperation.cs",
+              "RelativeToolTip": "Client\\DeliveryOperation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:42:39.172Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DeliveryApiClient.cs",
+              "DocumentMoniker": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\DeliveryApiClient.cs",
+              "RelativeDocumentMoniker": "Client\\DeliveryApiClient.cs",
+              "ToolTip": "C:\\Univer\\Riot\\Laba1\\DistributedSystem\\Client\\Client\\DeliveryApiClient.cs",
+              "RelativeToolTip": "Client\\DeliveryApiClient.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T19:42:37.279Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
