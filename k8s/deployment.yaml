@@ -1,0 +1,69 @@
+﻿---
+# Source: delivery/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: riot-server
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: riot-server
+  template:
+    metadata:
+      labels:
+        app: riot-server
+    spec:
+      containers:
+        - name: server
+          image: "delivery-server:lr8"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Docker"
+            - name: APP_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: riot-config
+                  key: APP_MODE
+            - name: DELIVERY_SYNC_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: riot-config
+                  key: DELIVERY_SYNC_MODE
+            - name: ConnectionStrings__DefaultConnection
+              value: "Server=sqlserver,1433;Database=DeliveryDbPrimary;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True"
+            - name: ConnectionStrings__PrimaryConnection
+              value: "Server=sqlserver,1433;Database=DeliveryDbPrimary;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True"
+            - name: ConnectionStrings__ReplicaConnection
+              value: "Server=sqlserver,1433;Database=DeliveryDbReplica;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True"
+          readinessProbe:
+            httpGet:
+              path: /api/config/mode
+              port: http
+            initialDelaySeconds: 45
+            periodSeconds: 10
+            failureThreshold: 18
+          livenessProbe:
+            httpGet:
+              path: /api/config/mode
+              port: http
+            initialDelaySeconds: 90
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi

@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "delivery.name" . }}
+  labels:
+    {{- include "delivery.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "delivery.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "delivery.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: server
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.service.targetPort }}
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:{{ .Values.service.targetPort }}"
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Docker"
+            - name: APP_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: riot-config
+                  key: APP_MODE
+            - name: DELIVERY_SYNC_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: riot-config
+                  key: DELIVERY_SYNC_MODE
+            - name: ConnectionStrings__DefaultConnection
+              value: "Server=sqlserver,1433;Database=DeliveryDbPrimary;User Id=sa;Password={{ .Values.sqlserver.saPassword }};TrustServerCertificate=True"
+            - name: ConnectionStrings__PrimaryConnection
+              value: "Server=sqlserver,1433;Database=DeliveryDbPrimary;User Id=sa;Password={{ .Values.sqlserver.saPassword }};TrustServerCertificate=True"
+            - name: ConnectionStrings__ReplicaConnection
+              value: "Server=sqlserver,1433;Database=DeliveryDbReplica;User Id=sa;Password={{ .Values.sqlserver.saPassword }};TrustServerCertificate=True"
+          readinessProbe:
+            httpGet:
+              path: /api/config/mode
+              port: http
+            initialDelaySeconds: 45
+            periodSeconds: 10
+            failureThreshold: 18
+          livenessProbe:
+            httpGet:
+              path: /api/config/mode
+              port: http
+            initialDelaySeconds: 90
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

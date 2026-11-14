@@ -6,7 +6,11 @@ using Infastructure.BusinessLogic.Replication;
 using Microsoft.EntityFrameworkCore;
 using Server.Services;
 
+var appMode = Infastructure.BusinessLogic.AppModeSettings.GetMode();
+Console.WriteLine($"Application mode: {appMode}");
+
 var builder = WebApplication.CreateBuilder(args);
+builder.Logging.AddConsole();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -47,6 +51,17 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+app.MapGet("/api/config/mode", () => Results.Ok(new
+{
+    Mode = Infastructure.BusinessLogic.AppModeSettings.GetMode(),
+    Source = Environment.GetEnvironmentVariable(Infastructure.BusinessLogic.AppModeSettings.EnvironmentVariableName) is null
+        ? "default"
+        : "environment"
+}));
+
 await DatabaseSeeder.Seed(app.Services);
+
+var startupLogger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Startup");
+startupLogger.LogInformation("Application mode: {AppMode}", Infastructure.BusinessLogic.AppModeSettings.GetMode());
 
 app.Run();

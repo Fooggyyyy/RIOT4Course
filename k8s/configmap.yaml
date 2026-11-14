@@ -1,0 +1,13 @@
+﻿---
+# Source: delivery/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: riot-config
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+data:
+  APP_MODE: "kubernetes"
+  DELIVERY_SYNC_MODE: "Lock"

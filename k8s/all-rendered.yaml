@@ -1,0 +1,201 @@
+﻿---
+# Source: delivery/templates/secret.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: riot-server-sql
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+type: Opaque
+stringData:
+  sa-password: "YourStrongPassword123!"
+---
+# Source: delivery/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: riot-config
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+data:
+  APP_MODE: "kubernetes"
+  DELIVERY_SYNC_MODE: "Lock"
+---
+# Source: delivery/templates/sqlserver.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: riot-server-sql-pvc
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+# Source: delivery/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: riot-server
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+spec:
+  type: ClusterIP
+  selector:
+    app: riot-server
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
+---
+# Source: delivery/templates/sqlserver.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: sqlserver
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+    component: sqlserver
+spec:
+  type: ClusterIP
+  selector:
+    app: riot-server-sql
+  ports:
+    - name: mssql
+      port: 1433
+      targetPort: 1433
+      protocol: TCP
+---
+# Source: delivery/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: riot-server
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: riot-server
+  template:
+    metadata:
+      labels:
+        app: riot-server
+    spec:
+      containers:
+        - name: server
+          image: "delivery-server:lr8"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Docker"
+            - name: APP_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: riot-config
+                  key: APP_MODE
+            - name: DELIVERY_SYNC_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: riot-config
+                  key: DELIVERY_SYNC_MODE
+            - name: ConnectionStrings__DefaultConnection
+              value: "Server=sqlserver,1433;Database=DeliveryDbPrimary;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True"
+            - name: ConnectionStrings__PrimaryConnection
+              value: "Server=sqlserver,1433;Database=DeliveryDbPrimary;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True"
+            - name: ConnectionStrings__ReplicaConnection
+              value: "Server=sqlserver,1433;Database=DeliveryDbReplica;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True"
+          readinessProbe:
+            httpGet:
+              path: /api/config/mode
+              port: http
+            initialDelaySeconds: 45
+            periodSeconds: 10
+            failureThreshold: 18
+          livenessProbe:
+            httpGet:
+              path: /api/config/mode
+              port: http
+            initialDelaySeconds: 90
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+---
+# Source: delivery/templates/sqlserver.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: riot-server-sql
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+    component: sqlserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: riot-server-sql
+  template:
+    metadata:
+      labels:
+        app: riot-server-sql
+        component: sqlserver
+    spec:
+      containers:
+        - name: sqlserver
+          image: mcr.microsoft.com/mssql/server:2022-latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 1433
+              name: mssql
+          env:
+            - name: ACCEPT_EULA
+              value: "Y"
+            - name: MSSQL_SA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: riot-server-sql
+                  key: sa-password
+          volumeMounts:
+            - name: mssql-data
+              mountPath: /var/opt/mssql
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "250m"
+            limits:
+              memory: "2Gi"
+              cpu: "1"
+      volumes:
+        - name: mssql-data
+          persistentVolumeClaim:
+            claimName: riot-server-sql-pvc

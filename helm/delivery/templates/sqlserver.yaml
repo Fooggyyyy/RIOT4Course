@@ -1,0 +1,85 @@
+{{- if .Values.sqlserver.enabled }}
+{{- if .Values.sqlserver.persistence.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "delivery.name" . }}-sql-pvc
+  labels:
+    {{- include "delivery.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.sqlserver.persistence.size }}
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "delivery.name" . }}-sql
+  labels:
+    {{- include "delivery.labels" . | nindent 4 }}
+    component: sqlserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ include "delivery.name" . }}-sql
+  template:
+    metadata:
+      labels:
+        app: {{ include "delivery.name" . }}-sql
+        component: sqlserver
+    spec:
+      containers:
+        - name: sqlserver
+          image: {{ .Values.sqlserver.image }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 1433
+              name: mssql
+          env:
+            - name: ACCEPT_EULA
+              value: "Y"
+            - name: MSSQL_SA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "delivery.name" . }}-sql
+                  key: sa-password
+          {{- if .Values.sqlserver.persistence.enabled }}
+          volumeMounts:
+            - name: mssql-data
+              mountPath: /var/opt/mssql
+          {{- end }}
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "250m"
+            limits:
+              memory: "2Gi"
+              cpu: "1"
+      {{- if .Values.sqlserver.persistence.enabled }}
+      volumes:
+        - name: mssql-data
+          persistentVolumeClaim:
+            claimName: {{ include "delivery.name" . }}-sql-pvc
+      {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sqlserver
+  labels:
+    {{- include "delivery.labels" . | nindent 4 }}
+    component: sqlserver
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ include "delivery.name" . }}-sql
+  ports:
+    - name: mssql
+      port: {{ .Values.sqlserver.service.port }}
+      targetPort: 1433
+      protocol: TCP
+{{- end }}

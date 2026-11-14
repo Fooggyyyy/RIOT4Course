@@ -1,0 +1,36 @@
+nameOverride: riot-server
+fullname: delivery
+
+replicaCount: 1
+
+image:
+  repository: delivery-server
+  tag: lr8
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: 8080
+
+config:
+  APP_MODE: kubernetes
+  DELIVERY_SYNC_MODE: Lock
+
+sqlserver:
+  enabled: true
+  image: mcr.microsoft.com/mssql/server:2022-latest
+  saPassword: "YourStrongPassword123!"
+  persistence:
+    enabled: true
+    size: 2Gi
+  service:
+    port: 1433
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "100m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"

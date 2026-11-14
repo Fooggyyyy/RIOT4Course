@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: riot-config
+  labels:
+    {{- include "delivery.labels" . | nindent 4 }}
+data:
+  APP_MODE: {{ .Values.config.APP_MODE | quote }}
+  DELIVERY_SYNC_MODE: {{ .Values.config.DELIVERY_SYNC_MODE | quote }}

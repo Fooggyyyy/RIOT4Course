@@ -1,0 +1,19 @@
+﻿---
+# Source: delivery/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: riot-server
+  labels:
+    app: riot-server
+    app.kubernetes.io/name: riot-server
+    app.kubernetes.io/instance: delivery
+spec:
+  type: ClusterIP
+  selector:
+    app: riot-server
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
