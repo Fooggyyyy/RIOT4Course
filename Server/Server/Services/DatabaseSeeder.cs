@@ -9,8 +9,11 @@ public static class DatabaseSeeder
     public static async Task Seed(IServiceProvider services)
     {
         await using var scope = services.CreateAsyncScope();
+        var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>()
+            .CreateLogger("DatabaseSeeder");
+
         var context = scope.ServiceProvider.GetRequiredService<DeliveryDbContext>();
-        await context.Database.EnsureCreatedAsync();
+        await EnsureDatabaseReady(context, logger);
 
         if (!await context.Customers.AnyAsync())
             context.Customers.AddRange(
@@ -27,21 +30,49 @@ public static class DatabaseSeeder
 
         const int targetOrderCount = 100;
         var currentOrderCount = await context.Orders.CountAsync();
-        if (currentOrderCount >= targetOrderCount)
-            return;
-
-        var customerIds = await context.Customers.OrderBy(x => x.Id).Select(x => x.Id).ToListAsync();
-        var locationIds = await context.Locations.OrderBy(x => x.Id).Select(x => x.Id).ToListAsync();
-
-        for (var index = currentOrderCount; index < targetOrderCount; index++)
+        if (currentOrderCount < targetOrderCount)
         {
-            context.Orders.Add(new Order
+            var customerIds = await context.Customers.OrderBy(x => x.Id).Select(x => x.Id).ToListAsync();
+            var locationIds = await context.Locations.OrderBy(x => x.Id).Select(x => x.Id).ToListAsync();
+
+            for (var index = currentOrderCount; index < targetOrderCount; index++)
             {
-                CustomerId = customerIds[index % customerIds.Count],
-                LocationId = locationIds[index % locationIds.Count]
-            });
+                context.Orders.Add(new Order
+                {
+                    CustomerId = customerIds[index % customerIds.Count],
+                    LocationId = locationIds[index % locationIds.Count]
+                });
+            }
+
+            await context.SaveChangesAsync();
         }
 
-        await context.SaveChangesAsync();
+        var synchronizer = scope.ServiceProvider.GetRequiredService<DeliveryReplicaSynchronizer>();
+        await synchronizer.SynchronizeAsync(
+            Infastructure.BusinessLogic.Replication.DataInstance.Primary,
+            Infastructure.BusinessLogic.Replication.DataInstance.Replica);
+    }
+
+    private static async Task EnsureDatabaseReady(DeliveryDbContext context, ILogger logger)
+    {
+        const int maxAttempts = 30;
+        for (var attempt = 1; attempt <= maxAttempts; attempt++)
+        {
+            try
+            {
+                await context.Database.EnsureCreatedAsync();
+                logger.LogInformation("Database is ready (attempt {Attempt}).", attempt);
+                return;
+            }
+            catch (Exception exception) when (attempt < maxAttempts)
+            {
+                logger.LogWarning(
+                    exception,
+                    "Database is not ready yet (attempt {Attempt}/{MaxAttempts}). Retrying...",
+                    attempt,
+                    maxAttempts);
+                await Task.Delay(TimeSpan.FromSeconds(2));
+            }
+        }
     }
 }

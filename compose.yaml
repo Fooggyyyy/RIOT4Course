@@ -1,0 +1,69 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: delivery-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:-YourStrongPassword123!}"
+    ports:
+      # Host 1433 is often taken by local SQL Server; map to 14333 for host tools.
+      # Inside Docker network the server still uses sqlserver:1433.
+      - "14333:1433"
+    volumes:
+      - delivery_sql_data:/var/opt/mssql
+    networks:
+      - delivery_net
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 1 bash -c 'cat < /dev/null > /dev/tcp/127.0.0.1/1433' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 25s
+
+  server:
+    build:
+      context: .
+      dockerfile: Server/Server/Dockerfile
+    image: delivery-server:lr8
+    container_name: delivery-server
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=DeliveryDbPrimary;User Id=sa;Password=${MSSQL_SA_PASSWORD:-YourStrongPassword123!};TrustServerCertificate=True"
+      ConnectionStrings__PrimaryConnection: "Server=sqlserver,1433;Database=DeliveryDbPrimary;User Id=sa;Password=${MSSQL_SA_PASSWORD:-YourStrongPassword123!};TrustServerCertificate=True"
+      ConnectionStrings__ReplicaConnection: "Server=sqlserver,1433;Database=DeliveryDbReplica;User Id=sa;Password=${MSSQL_SA_PASSWORD:-YourStrongPassword123!};TrustServerCertificate=True"
+      DELIVERY_SYNC_MODE: Lock
+    ports:
+      - "5088:8080"
+    networks:
+      - delivery_net
+    restart: unless-stopped
+
+  client:
+    build:
+      context: .
+      dockerfile: Client/Client/Dockerfile
+    image: delivery-client:lr8
+    container_name: delivery-client
+    profiles: ["with-client"]
+    depends_on:
+      - server
+    environment:
+      DELIVERY_SERVER_URL: http://server:8080
+      DELIVERY_CLIENT_ID: docker-client
+    stdin_open: true
+    tty: true
+    networks:
+      - delivery_net
+
+networks:
+  delivery_net:
+    name: delivery_net
+    driver: bridge
+
+volumes:
+  delivery_sql_data:
+    name: delivery_sql_data

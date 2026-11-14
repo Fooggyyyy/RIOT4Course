@@ -1,0 +1,15 @@
+**/.git
+**/.vs
+**/bin
+**/obj
+**/.dotnet-cli
+**/TestResults
+**/*.md
+**/image*.png
+**/*.docx
+**/docs
+**/Consensus.Tests
+**/PubSub.Tests
+**/Replica.Tests
+**/Client.Tests
+**/Docker.Tests
