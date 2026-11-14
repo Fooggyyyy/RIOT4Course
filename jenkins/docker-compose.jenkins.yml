@@ -1,0 +1,26 @@
+# Optional Jenkins (Linux agent). Prefer host Jenkins on Windows for Lab 10
+# so that local dotnet/docker/kubectl/minikube PATH is shared.
+#
+# Usage:
+#   cd jenkins
+#   docker compose -f docker-compose.jenkins.yml up -d
+#   open http://localhost:8085
+#   initial password:
+#   docker exec jenkins-riot cat /var/jenkins_home/secrets/initialAdminPassword
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: jenkins-riot
+    ports:
+      - "8085:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_riot_home:/var/jenkins_home
+      # Linux/Docker Desktop: allow builds to talk to host Docker
+      - //var/run/docker.sock:/var/run/docker.sock
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=true"
+    restart: unless-stopped
+
+volumes:
+  jenkins_riot_home:
