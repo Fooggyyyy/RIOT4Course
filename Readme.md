@@ -474,10 +474,14 @@ minikube status
 cd C:\Univer\Riot\Laba1\DistributedSystem
 git remote add gitlab https://gitlab.com/Fooqqyyyy/RIOT4Course.git
 # если remote уже есть — пропустите add
+
+# Push в GitLab нужен Personal Access Token (Settings → Access Tokens):
+# scopes: read_repository + write_repository (или api).
+# Логин: ваш GitLab username; пароль: сам token (не пароль от сайта).
 git push gitlab main
 ```
 
-Access Token / Deploy Key: GitLab → **Settings → Access Tokens** (`read_repository`, для push с машины — `write_repository`).
+Если `repository not found` — неверный URL/namespace или нет прав токена. Скопируйте HTTPS clone URL из GitLab (**Code → Clone**) и обновите remote: `git remote set-url gitlab <этот-URL>`.
 
 ### 2. Запуск Jenkins
 
