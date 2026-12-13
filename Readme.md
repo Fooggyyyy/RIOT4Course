@@ -424,174 +424,129 @@ kubectl get pods -n delivery
 
 ## ЛР10 — CI/CD (Jenkins Pipeline)
 
-Продолжение ЛР8–ЛР9: после каждого push в Git Jenkins автоматически выполняет цепочку **Checkout → Restore → Build → Test → Package → Deploy**. Описание пайплайна лежит в корне репозитория: `Jenkinsfile`. Git-хостинг для дополнительной сдачи: **GitLab** (`https://gitlab.com/Fooqqyyyy/RIOT4Course`); логика та же, если remote — GitHub.
+Продолжение ЛР8–ЛР9 (вариант 3 — система доставки): после каждого `git push` в ветку `main` локальный **Jenkins LTS 2.580.3** автоматически выполняет конвейер **Checkout → Restore → Build → Test → Package → Deploy** (Continuous Integration + Continuous Deployment в локальный кластер Minikube). Описание пайплайна хранится в корне репозитория в файле `Jenkinsfile`.
 
-### Что сделано (порядок выполнения)
+### Таблица результатов — Часть 1 (Требование 5)
 
-| # | Шаг | Результат / артефакт |
-| --- | --- | --- |
-| 1 | Импорт GitHub → GitLab | проект `Fooqqyyyy/RIOT4Course` (ветка `main`) |
-| 2 | Проверка инструментов на агенте | `scripts/check-cicd-tools.ps1` (`git`, `dotnet`, `docker`, `kubectl`, `minikube`, `helm`) |
-| 3 | `Jenkinsfile` в корне | stages Checkout / Restore / Build / Test / Package / Deploy |
-| 4 | Опциональный Jenkins в Docker | `jenkins/docker-compose.jenkins.yml` (порт **8085**) |
-| 5 | Job `RIOT-CICD` в Jenkins | Pipeline from SCM → URL GitLab + Script Path `Jenkinsfile` |
-| 6 | Успешный прогон | образ `delivery-server:<BUILD_NUMBER>`, `kubectl set image` + `rollout status` |
-| 7 | Демо ошибки Test | падение Unit-теста → Package/Deploy **не** запускаются |
-
-### Pipeline (stages)
-
-| Stage | Команды (суть) | Зачем |
-| --- | --- | --- |
-| Checkout | `checkout scm` | актуальный код из Git |
-| Restore | `dotnet restore` по Server + тестовым csproj | зависимости NuGet |
-| Build | `dotnet build … --configuration Release --no-restore` | сборка сервера |
-| Test | `dotnet test` (Replica, PubSub, Consensus, Docker, Client) | CI: сломанный код не едет дальше |
-| Package | `docker build -f Server/Server/Dockerfile -t delivery-server:%BUILD_NUMBER%` | артефакт CD |
-| Deploy | `minikube image load` → `kubectl set image deployment/riot-server …` → `rollout status` | Continuous Deployment в Minikube |
-
-Declarative Pipeline сам останавливается на первом красном stage: без зелёного Test нет Docker/K8s.
-
-### 0. Инструменты (до Jenkins)
-
-```powershell
-cd C:\Univer\Riot\Laba1\DistributedSystem
-./scripts/check-cicd-tools.ps1
-dotnet --version
-docker --version
-kubectl version --client
-minikube status
-```
-
-На агенте Jenkins должен быть **тот же** PATH. Если Jenkins — Windows Service, PATH сервиса ≠ PATH вашего пользователя: пропишите инструменты в системный PATH и перезапустите службу Jenkins.
-
-### 1. GitLab (уже сделано)
-
-- Импорт: GitLab → **New project → Import project → GitHub** → `RIOT4Course` → статус Complete.
-- Проект: https://gitlab.com/Fooqqyyyy/RIOT4Course  
-- Локально добавить remote и пушить CI-файлы:
-
-```powershell
-cd C:\Univer\Riot\Laba1\DistributedSystem
-git remote add gitlab https://gitlab.com/Fooqqyyyy/RIOT4Course.git
-# если remote уже есть — пропустите add
-
-# Push в GitLab нужен Personal Access Token (Settings → Access Tokens):
-# scopes: read_repository + write_repository (или api).
-# Логин: ваш GitLab username; пароль: сам token (не пароль от сайта).
-git push gitlab main
-```
-
-Если `repository not found` — неверный URL/namespace или нет прав токена. Скопируйте HTTPS clone URL из GitLab (**Code → Clone**) и обновите remote: `git remote set-url gitlab <этот-URL>`.
-
-### 2. Запуск Jenkins
-
-**Рекомендуется для Windows (лаба):** Jenkins LTS как приложение/служба на хосте — тогда `bat` видит локальные `dotnet`/`docker`/`kubectl`/`minikube`.
-
-Установка: https://www.jenkins.io/download/ → Windows. После установки UI обычно http://localhost:8080.
-
-**Альтернатива (Docker):**
-
-```powershell
-cd C:\Univer\Riot\Laba1\DistributedSystem\jenkins
-docker compose -f docker-compose.jenkins.yml up -d
-# UI: http://localhost:8085
-docker exec jenkins-riot cat /var/jenkins_home/secrets/initialAdminPassword
-```
-
-В контейнере агент Linux → в `Jenkinsfile` сработает ветка `sh`. Для Deploy к Minikube на Windows хосте удобнее **хостовый** Jenkins.
-
-Плагины: **Git**, **Pipeline** (и при желании GitLab).
-
-### 3. Credentials и Job
-
-1. Jenkins → **Manage Jenkins → Credentials** → Secret text / Username+Password / SSH — токен GitLab.  
-2. **New Item** → имя `RIOT-CICD` → тип **Pipeline**.  
-3. **Pipeline** → Definition: **Pipeline script from SCM**.  
-4. SCM: Git  
-   - Repository URL: `https://gitlab.com/Fooqqyyyy/RIOT4Course.git`  
-   - Credentials: сохранённые  
-   - Branch Specifier: `*/main`  
-   - Script Path: `Jenkinsfile`  
-5. **Save** → **Build Now**.
-
-Webhook (по желанию): GitLab → **Settings → Webhooks** → URL Jenkins (`…/project/RIOT-CICD` или URL из плагина) → Push events. Иначе — **Build Now** / Poll SCM.
-
-### 4. Проверка успешного Pipeline
-
-В Jenkins открыть сборку → **Pipeline** / **Console Output**:
-
-- все 6 stages зелёные;
-- в Package: `docker images` показывает `delivery-server:<N>`;
-- в Deploy: `rollout status` successfully rolled out;
-- с хоста:
-
-```powershell
-kubectl get pods -n delivery
-kubectl describe deployment riot-server -n delivery | Select-String Image
-kubectl port-forward svc/riot-server 18080:8080 -n delivery
-Invoke-RestMethod http://127.0.0.1:18080/api/config/mode
-Invoke-RestMethod http://127.0.0.1:18080/api/deliveries
-```
-
-### 5. Демо: ошибка Test блокирует Package/Deploy
-
-Временно сломать тест (или Assert), commit+push, Build Now:
-
-- Checkout / Restore / Build — OK;
-- Test — **Failed**;
-- Package и Deploy — **не запускались**.
-
-Вернуть тест, снова Build — полный зелёный прогон.
-
-Демо ошибки Deploy (по желанию): в job временно указать неверное имя Deployment в параметрах/`Jenkinsfile` → Deploy красный, предыдущие stages зелёные.
-
-### Сценарий защиты (что показывать)
-
-Говорить коротко, показывать экраны по порядку:
-
-1. **Идея CI/CD** — push в Git → Jenkins сам собирает/тестирует/пакует/деплоит; не руками после каждого коммита.  
-2. **GitLab** — репозиторий с `Jenkinsfile`, `helm/`, `k8s/`, история коммитов.  
-3. **Jenkinsfile** — открыть файл, пройти stages Checkout…Deploy; подчеркнуть: следующий stage только после успеха.  
-4. **Инструменты** — `./scripts/check-cicd-tools.ps1` или `dotnet`/`docker`/`kubectl` в Console Output агента.  
-5. **Job RIOT-CICD** — настройки SCM → GitLab URL + `Jenkinsfile`.  
-6. **Зелёная сборка** — Timeline/stages; лог `dotnet test`, `docker build`, `kubectl set image`, `rollout status`.  
-7. **Кластер** — `kubectl get pods -n delivery`; image = `delivery-server:<BUILD_NUMBER>`; port-forward + `GET /api/config/mode` / доставки.  
-8. **Красный Test** — показать failed build без Package/Deploy (качество ворот CI).  
-9. **Отличие от ЛР8/ЛР9** — Compose/kubectl вручную vs тот же Deploy из Pipeline автоматически.
-
-Чеклист на защите:
-
-| Показать | Команда / где смотреть |
+| Проверяемый параметр | Результат |
 | --- | --- |
-| Репо в GitLab | браузер `…/Fooqqyyyy/RIOT4Course` |
-| Jenkinsfile | Code → `Jenkinsfile` или IDE |
-| Job | Jenkins → `RIOT-CICD` → Configure / Build |
-| Успешный pipeline | последняя зелёная сборка, 6 stages |
-| Образ | `docker images delivery-server` |
-| Деплой | `kubectl get pods,deploy -n delivery` |
-| Приложение | port-forward + REST / клиент |
-| Fail Test | красная сборка, Package skipped |
-| Откат фикса | снова зелёная сборка |
+| Название Git-репозитория | `RIOT4Course` |
+| URL репозитория | `https://github.com/Fooggyyyy/RIOT4Course.git` |
+| Используемая ветка | `main` (`*/main` в Jenkins) |
+| Название Jenkins Job | `RIOT-CICD` (Pipeline script from SCM, Poll SCM `H/2 * * * *`) |
+| Расположение Jenkinsfile | `Jenkinsfile` (корень репозитория) |
+| Версия .NET SDK | `10.0.401` |
+| Версия Git | `2.55.0.windows.5` |
+| Версия Docker | `29.7.2` (Docker Desktop) |
+| Версия kubectl | `Client Version: v1.36.1` (кластер Minikube `v1.39.0`, Kubernetes `v1.37.0`) |
+| Результат первого запуска Pipeline | `Build #1 — SUCCESS` (автозапуск через Poll SCM, все 6 этапов пройдены, `delivery-server:1` развёрнут в `delivery/riot-server`) |
+| Обнаруженные ошибки и способы их устранения | Порт `8080` на хосте занят системным процессом (`PID 4`), поэтому Jenkins запущен на порту `8085` (`scripts/start-jenkins.ps1`); также добавлен `disableConcurrentBuilds()` для исключения параллельных прогонов Poll SCM |
 
-### Полезные команды очистки / перезапуска
+### Таблица результатов — Часть 3 (Требование 6)
 
-```powershell
-# Jenkins в Docker
-cd jenkins
-docker compose -f docker-compose.jenkins.yml down
+| Проверяемый параметр | Результат |
+| --- | --- |
+| Расположение Dockerfile | `Server/Server/Dockerfile` |
+| Имя Docker-образа | `delivery-server` |
+| Тег Docker-образа | `%BUILD_NUMBER%` (например, `delivery-server:1`, `delivery-server:4`, `delivery-server:6`) + `lr8` |
+| Номер сборки Jenkins | `#1`, `#4`, `#6` (успешные); `#2` (падение `Test`); `#5` (падение `Deploy`) |
+| Результат выполнения `docker build` | Успешно (`exit code 0`), время кэшированной сборки 2–14 с |
+| Наличие созданного образа | Подтверждено `docker images delivery-server` (`delivery-server:1`, `:4`, `:5`, `:6`, `:lr8`) |
+| Удалось ли просмотреть информацию об образе | Да, через `docker image inspect delivery-server:6` (`sha256:64535c1e...`, теги `[delivery-server:6 delivery-server:lr8]`) |
+| Создается ли образ при успешном тестировании | Да (`#1`, `#4`, `#5`, `#6`) |
+| Создается ли образ при ошибке тестирования | Нет — в сборке `#2` этап `Package` пропущен (`Stage "Package" skipped due to earlier failure(s)`), образ `delivery-server:2` отсутствует |
+| Обнаруженные ошибки и способы их устранения | В Minikube свой runtime (`containerd`), поэтому образ с хоста передаётся в кластер командой `minikube image load delivery-server:%BUILD_NUMBER%` на этапе `Deploy` |
 
-# только перезапуск job — в UI: Build Now
-# откат образа в кластере на lr8:
-$env:Path = "$env:LOCALAPPDATA\helm\windows-amd64;$env:Path"
-helm upgrade delivery ./helm/delivery -n delivery --set image.tag=lr8 --set replicaCount=3
-```
+### Автоматические тесты в составе Pipeline (`stage('Test')`)
 
-### Итог выполнения ЛР10
+Всего **5 тестовых проектов**, **48 тестов** (все 48 проходят, 0 ошибок, 0 пропущено, отчёты сохраняются в формате `.trx` через `archiveArtifacts`):
 
-- `Jenkinsfile` с обязательной цепочкой CI → Docker → Kubernetes.  
-- Документированы GitLab-импорт, настройка Job, проверка и сценарий защиты.  
-- Unit-тесты — ворота перед Package/Deploy.  
-- Deploy обновляет `riot-server` тегом сборки Jenkins и ждёт `rollout status`.
+| Проект | Тестов | Вид проверок |
+| --- | --- | --- |
+| `Server/Replica.Tests` | 5 | Unit / интеграционные тесты маршрутизации и failover репликации |
+| `Server/PubSub.Tests` | 15 | Unit / интеграционные тесты брокеров, подписок, retry-очереди и аналитики |
+| `Server/Consensus.Tests` | 12 | Unit / интеграционные тесты выбора лидера, heartbeat и кворума 3/5 |
+| `Server/Docker.Tests` | 8 | Unit-тесты конфигурации + нагрузочный smoke-тест (`ConcurrentOperations_CompleteWithoutUnhandledErrors`, 50 параллельных воркеров) |
+| `Client/Client.Tests` | 8 | Unit / интеграционные тесты HTTP-клиента, параллельной обработки и race condition |
+
+### История выполненных сборок и экспериментов в Jenkins (`RIOT-CICD`)
+
+| Build | Статус | Сценарий / эксперимент | Результат этапов |
+| --- | --- | --- | --- |
+| `#1` | `SUCCESS` | Первичный полный прогон (автозапуск Poll SCM) | Все 6 этапов зелёные → развёрнут `delivery-server:1` |
+| `#2` | `FAILURE` | **Эксперимент 1: ошибка теста** (`AppModeSettingsTests`) | `Checkout`, `Restore`, `Build` OK → `Test` FAILED → `Package` и `Deploy` пропущены, `delivery-server:2` не создан |
+| `#4` | `SUCCESS` | **Обновление приложения (`v1.1-cicd`)** + восстановление теста | Все 6 этапов зелёные → `delivery-server:4`, в логе пода `Delivery Server v1.1-cicd started. Application mode: kubernetes` |
+| `#5` | `FAILURE` | **Эксперимент 2: ошибка Deploy** (`DEPLOYMENT=riot-server-invalid`) | `Checkout → Package` OK → `Deploy` FAILED (`deployments.apps "riot-server-invalid" not found`) |
+| `#6` | `SUCCESS` | Восстановление `DEPLOYMENT=riot-server` и итоговый деплой | Все 6 этапов зелёные → `delivery-server:6`, `Pod 1/1 Running`, проверены 6 HTTP-запросов и ≥3 операции предметной области |
+
+### Проверка развёрнутого приложения через Service (вариант 3)
+
+Через `kubectl port-forward svc/riot-server 18080:8080 -n delivery`:
+1. `GET /api/config/mode` → `{"mode":"kubernetes","source":"environment","version":"1.1-cicd"}`
+2. `GET /api/deliveries/reference-data` → `orders=100, couriers=3`
+3. `POST /api/deliveries` (`orderId=1`) → создана доставка `id=1, status=0`
+4. `PUT /api/deliveries/1/courier` (`courierId=1`) → `204 NoContent` (в логе пода: `LOCK → Reserve courier 1 → UNLOCK`, синхронизация реплики)
+5. `PUT /api/deliveries/1/status` (`status=2`, `InTransit`) → `204 NoContent`
+6. `GET /api/deliveries` → `[{"id":1,"orderId":1,"courierId":1,"status":2}]`
+
+### Запуск локального Jenkins и демонстрация на защите
+
+1. **Запуск Jenkins** (если не запущен):
+   ```powershell
+   cd C:\Univer\Riot\Laba1\DistributedSystem
+   ./scripts/start-jenkins.ps1
+   ```
+   - Веб-интерфейс: `http://localhost:8085`
+   - Логин / пароль: `admin` / `admin123`
+   - Задание: `RIOT-CICD` (`http://localhost:8085/job/RIOT-CICD/`)
+
+2. **Проверка инструментов и кластера**:
+   ```powershell
+   ./scripts/check-cicd-tools.ps1
+   kubectl cluster-info
+   kubectl get nodes
+   kubectl get deploy,pods,svc,cm -n delivery -o wide
+   kubectl describe deployment riot-server -n delivery | Select-String "Image:"
+   docker images delivery-server
+   ```
+
+3. **Проверка приложения через Service и консольный клиент**:
+   ```powershell
+   # Окно 1:
+   kubectl port-forward svc/riot-server 18080:8080 -n delivery
+
+   # Окно 2:
+   Invoke-RestMethod http://127.0.0.1:18080/api/config/mode
+   Invoke-RestMethod http://127.0.0.1:18080/api/deliveries
+   kubectl logs -n delivery -l app=riot-server --tail=30
+   # или интерактивный клиент:
+   dotnet run --project Client/Client/Client.csproj -- http://127.0.0.1:18080
+   ```
+
+4. **Что показать преподавателю по порядку**:
+   - Репозиторий на GitHub (`https://github.com/Fooggyyyy/RIOT4Course`) — структура проекта, тесты, `Server/Server/Dockerfile`, `Jenkinsfile`, история коммитов.
+   - `Jenkinsfile` — этапы `Checkout → Restore → Build → Test → Package → Deploy`, тег `%BUILD_NUMBER%`, `minikube image load`, `kubectl set image`, `kubectl rollout status`.
+   - Настройки Job `RIOT-CICD` в `http://localhost:8085` — `Pipeline script from SCM`, Git URL, `*/main`, Poll SCM `H/2 * * * *`.
+   - Историю сборок в Stage View: `#1` (зелёная), `#2` (красный `Test` — `Package`/`Deploy` пропущены), `#4` (зелёная с обновлением `v1.1-cicd`), `#5` (красный `Deploy` с ошибкой `NotFound`), `#6` (финальная зелёная).
+   - `docker images delivery-server` + `docker image inspect delivery-server:6`.
+   - `kubectl get deploy,pods -n delivery`, `kubectl describe deployment riot-server -n delivery` (видно актуальный образ `delivery-server:<N>`), `kubectl logs` и контрольные запросы / клиент через `port-forward`.
+   - При необходимости на защите нажать **Build Now** в `RIOT-CICD` (~2 мин) и показать живой прогон всех 6 этапов и автоматическое обновление тега образа в Kubernetes.
+
+### Сравнение ручного и автоматизированного развёртывания
+
+| Критерий | Ручное (ЛР8–ЛР9) | Автоматизированное CI/CD (ЛР10) |
+| --- | --- | --- |
+| Сборка и тесты | Разработчик запускает `dotnet` вручную | Выполняются автоматически на каждый push |
+| Защита от брака | Можно забыть прогнать тесты и выкатить баг | Падение `Test` блокирует `Package` и `Deploy` |
+| Тегирование образов | Ручной тег (`lr8`) | Уникальный тег `delivery-server:<BUILD_NUMBER>` |
+| Выкатка в Kubernetes | Ручные `minikube image load` и `helm`/`kubectl` | Автоматически `kubectl set image` + `rollout status` |
+| Аудит и воспроизводимость | Нет централизованной истории | Журналы Console Output, Stage View и `.trx` в Jenkins |
+
+### Ограничения текущего локального CI/CD
+
+- Используется локальный Jenkins и локальный Minikube без удалённого container registry (образы передаются через `minikube image load`).
+- Нет отдельного staging-окружения и ручного approval-гейта (реализован Continuous Deployment напрямую в namespace `delivery`).
+- Используется `Poll SCM` (`H/2 * * * *`) вместо GitHub Webhook, так как локальный Jenkins не имеет публичного HTTPS-адреса.
 
 ## Тесты
 
