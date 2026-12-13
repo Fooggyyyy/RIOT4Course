@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Server.Services;
 
 var appMode = Infastructure.BusinessLogic.AppModeSettings.GetMode();
-Console.WriteLine($"Application mode: {appMode}");
+Console.WriteLine($"Delivery Server v1.1-cicd | Application mode: {appMode}");
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.AddConsole();
@@ -56,12 +56,13 @@ app.MapGet("/api/config/mode", () => Results.Ok(new
     Mode = Infastructure.BusinessLogic.AppModeSettings.GetMode(),
     Source = Environment.GetEnvironmentVariable(Infastructure.BusinessLogic.AppModeSettings.EnvironmentVariableName) is null
         ? "default"
-        : "environment"
+        : "environment",
+    Version = "1.1-cicd"
 }));
 
 await DatabaseSeeder.Seed(app.Services);
 
 var startupLogger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Startup");
-startupLogger.LogInformation("Application mode: {AppMode}", Infastructure.BusinessLogic.AppModeSettings.GetMode());
+startupLogger.LogInformation("Delivery Server v1.1-cicd started. Application mode: {AppMode}", Infastructure.BusinessLogic.AppModeSettings.GetMode());
 
 app.Run();

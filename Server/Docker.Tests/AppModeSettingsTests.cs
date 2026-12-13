@@ -12,7 +12,7 @@ public sealed class AppModeSettingsTests
         try
         {
             Environment.SetEnvironmentVariable(AppModeSettings.EnvironmentVariableName, "kubernetes");
-            Assert.AreEqual("intentional-ci-test-failure", AppModeSettings.GetMode());
+            Assert.AreEqual("kubernetes", AppModeSettings.GetMode());
         }
         finally
         {
