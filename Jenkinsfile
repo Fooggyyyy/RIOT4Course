@@ -18,6 +18,12 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
+                script {
+                    runCmd('git log -1 --oneline')
+                    runCmd('dotnet --version')
+                    runCmd('docker --version')
+                    runCmd('kubectl version --client')
+                }
             }
         }
 
@@ -25,6 +31,7 @@ pipeline {
             steps {
                 script {
                     restoreProject('Server/Server/Server.csproj')
+                    restoreProject('Client/Client/Client.csproj')
                     restoreProject('Server/Replica.Tests/Replica.Tests.csproj')
                     restoreProject('Server/PubSub.Tests/PubSub.Tests.csproj')
                     restoreProject('Server/Consensus.Tests/Consensus.Tests.csproj')
@@ -38,6 +45,7 @@ pipeline {
             steps {
                 script {
                     runCmd('dotnet build Server/Server/Server.csproj --configuration Release --no-restore')
+                    runCmd('dotnet build Client/Client/Client.csproj --configuration Release --no-restore')
                 }
             }
         }
@@ -45,12 +53,13 @@ pipeline {
         stage('Test') {
             steps {
                 script {
-                    // Если какой-то тест упадёт — Pipeline остановится; Package/Deploy не выполнятся.
-                    runCmd('dotnet test Server/Replica.Tests/Replica.Tests.csproj --configuration Release --logger "trx;LogFileName=replica.trx"')
-                    runCmd('dotnet test Server/PubSub.Tests/PubSub.Tests.csproj --configuration Release --logger "trx;LogFileName=pubsub.trx"')
-                    runCmd('dotnet test Server/Consensus.Tests/Consensus.Tests.csproj --configuration Release --logger "trx;LogFileName=consensus.trx"')
-                    runCmd('dotnet test Server/Docker.Tests/Docker.Tests.csproj --configuration Release --logger "trx;LogFileName=docker.trx"')
-                    runCmd('dotnet test Client/Client.Tests/Client.Tests.csproj --configuration Release --logger "trx;LogFileName=client.trx"')
+                    // Unit, integration and load smoke tests.
+                    // If any test fails, Pipeline stops; Package and Deploy will NOT run.
+                    runCmd('dotnet test Server/Replica.Tests/Replica.Tests.csproj --configuration Release --no-restore --logger "trx;LogFileName=replica.trx"')
+                    runCmd('dotnet test Server/PubSub.Tests/PubSub.Tests.csproj --configuration Release --no-restore --logger "trx;LogFileName=pubsub.trx"')
+                    runCmd('dotnet test Server/Consensus.Tests/Consensus.Tests.csproj --configuration Release --no-restore --logger "trx;LogFileName=consensus.trx"')
+                    runCmd('dotnet test Server/Docker.Tests/Docker.Tests.csproj --configuration Release --no-restore --logger "trx;LogFileName=docker.trx"')
+                    runCmd('dotnet test Client/Client.Tests/Client.Tests.csproj --configuration Release --no-restore --logger "trx;LogFileName=client.trx"')
                 }
             }
             post {
@@ -64,7 +73,8 @@ pipeline {
             steps {
                 script {
                     runCmd("docker build -f Server/Server/Dockerfile -t ${env.IMAGE_NAME}:${env.IMAGE_TAG} -t ${env.IMAGE_NAME}:lr8 .")
-                    runCmd('docker images')
+                    runCmd("docker images ${env.IMAGE_NAME}")
+                    runCmd("docker image inspect ${env.IMAGE_NAME}:${env.IMAGE_TAG} --format \"Id={{.Id}} Created={{.Created}} Tags={{.RepoTags}}\"")
                 }
             }
         }
