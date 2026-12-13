@@ -477,7 +477,8 @@ kubectl get pods -n delivery
 | `#2` | `FAILURE` | **Эксперимент 1: ошибка теста** (`AppModeSettingsTests`) | `Checkout`, `Restore`, `Build` OK → `Test` FAILED → `Package` и `Deploy` пропущены, `delivery-server:2` не создан |
 | `#4` | `SUCCESS` | **Обновление приложения (`v1.1-cicd`)** + восстановление теста | Все 6 этапов зелёные → `delivery-server:4`, в логе пода `Delivery Server v1.1-cicd started. Application mode: kubernetes` |
 | `#5` | `FAILURE` | **Эксперимент 2: ошибка Deploy** (`DEPLOYMENT=riot-server-invalid`) | `Checkout → Package` OK → `Deploy` FAILED (`deployments.apps "riot-server-invalid" not found`) |
-| `#6` | `SUCCESS` | Восстановление `DEPLOYMENT=riot-server` и итоговый деплой | Все 6 этапов зелёные → `delivery-server:6`, `Pod 1/1 Running`, проверены 6 HTTP-запросов и ≥3 операции предметной области |
+| `#6` | `SUCCESS` | Восстановление `DEPLOYMENT=riot-server` и деплой | Все 6 этапов зелёные → `delivery-server:6`, `Pod 1/1 Running`, проверены 6 HTTP-запросов и ≥3 операции предметной области |
+| `#7` | `SUCCESS` | Финальная синхронная сборка (`disableConcurrentBuilds()`) | Все 6 этапов зелёные → актуальный образ `delivery-server:7` в `delivery/riot-server` |
 
 ### Проверка развёрнутого приложения через Service (вариант 3)
 
@@ -489,48 +490,119 @@ kubectl get pods -n delivery
 5. `PUT /api/deliveries/1/status` (`status=2`, `InTransit`) → `204 NoContent`
 6. `GET /api/deliveries` → `[{"id":1,"orderId":1,"courierId":1,"status":2}]`
 
-### Запуск локального Jenkins и демонстрация на защите
+### Как запускать и проверять (пошагово, в т.ч. после перезагрузки ПК)
 
-1. **Запуск Jenkins** (если не запущен):
+#### Шаг 1. Запуск Docker Desktop, Minikube и Jenkins
+
+1. Запустите **Docker Desktop** и дождитесь статуса *Engine running* (`docker info` выполняется без ошибок).
+2. Запустите кластер **Minikube** и проверьте поды (Окно 1):
+   ```powershell
+   cd C:\Univer\Riot\Laba1\DistributedSystem
+   minikube start
+   minikube update-context
+   kubectl get nodes
+   kubectl get deploy,pods,svc,cm -n delivery -o wide
+   ```
+   Ожидаемо: `minikube Ready`, `riot-server` и `riot-server-sql` в статусе `1/1 Running`.
+3. Запустите локальный **Jenkins** (Окно 2 — оставить открытым на всё время защиты):
    ```powershell
    cd C:\Univer\Riot\Laba1\DistributedSystem
    ./scripts/start-jenkins.ps1
    ```
-   - Веб-интерфейс: `http://localhost:8085`
-   - Логин / пароль: `admin` / `admin123`
-   - Задание: `RIOT-CICD` (`http://localhost:8085/job/RIOT-CICD/`)
+   - **Веб-интерфейс:** `http://localhost:8085`
+   - **Логин:** `admin`
+   - **Пароль:** `admin123`
+   - **Задание (Job):** `RIOT-CICD` (`http://localhost:8085/job/RIOT-CICD/`)
+   - **Хранилище Jenkins (`JENKINS_HOME`):** `C:\Users\Host\jenkins-local\home` (`jenkins.war` в `C:\Users\Host\jenkins-local\jenkins.war`)
 
-2. **Проверка инструментов и кластера**:
-   ```powershell
-   ./scripts/check-cicd-tools.ps1
-   kubectl cluster-info
-   kubectl get nodes
-   kubectl get deploy,pods,svc,cm -n delivery -o wide
-   kubectl describe deployment riot-server -n delivery | Select-String "Image:"
-   docker images delivery-server
-   ```
+#### Шаг 2. Проверка инструментов, локальных тестов и Docker-образов
 
-3. **Проверка приложения через Service и консольный клиент**:
-   ```powershell
-   # Окно 1:
-   kubectl port-forward svc/riot-server 18080:8080 -n delivery
+```powershell
+cd C:\Univer\Riot\Laba1\DistributedSystem
 
-   # Окно 2:
-   Invoke-RestMethod http://127.0.0.1:18080/api/config/mode
-   Invoke-RestMethod http://127.0.0.1:18080/api/deliveries
-   kubectl logs -n delivery -l app=riot-server --tail=30
-   # или интерактивный клиент:
-   dotnet run --project Client/Client/Client.csproj -- http://127.0.0.1:18080
-   ```
+# 1. Проверка всех инструментов CI/CD
+./scripts/check-cicd-tools.ps1
 
-4. **Что показать преподавателю по порядку**:
-   - Репозиторий на GitHub (`https://github.com/Fooggyyyy/RIOT4Course`) — структура проекта, тесты, `Server/Server/Dockerfile`, `Jenkinsfile`, история коммитов.
-   - `Jenkinsfile` — этапы `Checkout → Restore → Build → Test → Package → Deploy`, тег `%BUILD_NUMBER%`, `minikube image load`, `kubectl set image`, `kubectl rollout status`.
-   - Настройки Job `RIOT-CICD` в `http://localhost:8085` — `Pipeline script from SCM`, Git URL, `*/main`, Poll SCM `H/2 * * * *`.
-   - Историю сборок в Stage View: `#1` (зелёная), `#2` (красный `Test` — `Package`/`Deploy` пропущены), `#4` (зелёная с обновлением `v1.1-cicd`), `#5` (красный `Deploy` с ошибкой `NotFound`), `#6` (финальная зелёная).
-   - `docker images delivery-server` + `docker image inspect delivery-server:6`.
-   - `kubectl get deploy,pods -n delivery`, `kubectl describe deployment riot-server -n delivery` (видно актуальный образ `delivery-server:<N>`), `kubectl logs` и контрольные запросы / клиент через `port-forward`.
-   - При необходимости на защите нажать **Build Now** в `RIOT-CICD` (~2 мин) и показать живой прогон всех 6 этапов и автоматическое обновление тега образа в Kubernetes.
+# 2. Локальный прогон всех 5 тестовых проектов (48 тестов)
+dotnet test Server/Replica.Tests/Replica.Tests.csproj --configuration Release --verbosity minimal
+dotnet test Server/PubSub.Tests/PubSub.Tests.csproj --configuration Release --verbosity minimal
+dotnet test Server/Consensus.Tests/Consensus.Tests.csproj --configuration Release --verbosity minimal
+dotnet test Server/Docker.Tests/Docker.Tests.csproj --configuration Release --verbosity minimal
+dotnet test Client/Client.Tests/Client.Tests.csproj --configuration Release --verbosity minimal
+
+# 3. Проверка Docker-образов, созданных Jenkins
+docker images delivery-server
+docker image inspect delivery-server:7 --format "Id={{.Id}} Created={{.Created}} Tags={{.RepoTags}}"
+```
+
+#### Шаг 3. Проверка Kubernetes и работы приложения через Service
+
+Откройте **Окно 3** (проброс порта к Service — держать открытым):
+```powershell
+kubectl port-forward svc/riot-server 18080:8080 -n delivery
+```
+
+В **Окне 4** выполните проверки кластера, версии и ≥3 операций предметной области (вариант 3 — система доставки):
+```powershell
+$Base = "http://127.0.0.1:18080"
+
+# 1. Состояние Deployment, Pod и текущий Docker-образ (должен совпадать с номером сборки Jenkins)
+kubectl get deployments,pods,svc -n delivery -o wide
+kubectl describe deployment riot-server -n delivery | Select-String "Image:"
+
+# 2. Проверка режима из ConfigMap и версии v1.1-cicd
+Invoke-RestMethod "$Base/api/config/mode"
+# Ожидаемо: mode=kubernetes, source=environment, version=1.1-cicd
+
+# 3. Справочные данные (свободные заказы и курьеры)
+$ref = Invoke-RestMethod "$Base/api/deliveries/reference-data"
+$orderId = $ref.orders[0].id
+$courierId = $ref.courierIds[0]
+
+# 4. Операция 1: создание доставки
+$created = Invoke-RestMethod -Method Post -Uri "$Base/api/deliveries" `
+  -Headers @{ "X-Client-Id" = "Defense-Demo" } `
+  -ContentType "application/json" `
+  -Body (@{ orderId = $orderId } | ConvertTo-Json)
+$created
+
+# 5. Операция 2: назначение курьера
+Invoke-RestMethod -Method Put -Uri "$Base/api/deliveries/$($created.id)/courier" `
+  -Headers @{ "X-Client-Id" = "Defense-Demo" } `
+  -ContentType "application/json" `
+  -Body (@{ courierId = $courierId } | ConvertTo-Json)
+
+# 6. Операция 3: изменение статуса доставки (2 = InTransit)
+Invoke-RestMethod -Method Put -Uri "$Base/api/deliveries/$($created.id)/status" `
+  -Headers @{ "X-Client-Id" = "Defense-Demo" } `
+  -ContentType "application/json" `
+  -Body (@{ status = 2 } | ConvertTo-Json)
+
+# 7. Проверка списка доставок и логов пода
+Invoke-RestMethod "$Base/api/deliveries"
+kubectl logs -n delivery -l app=riot-server --tail=30
+
+# 8. Проверка через консольный клиент (интерактивное меню)
+dotnet run --project Client/Client/Client.csproj -- $Base
+```
+
+#### Шаг 4. Что показать в браузере и как запустить живую сборку
+
+1. **GitHub** (`https://github.com/Fooggyyyy/RIOT4Course`):
+   - структура репозитория (`Server/`, `Client/`, 5 тестовых проектов, `Server/Server/Dockerfile`, `helm/`, `Jenkinsfile`);
+   - история коммитов (включая симуляцию ошибки теста, обновление `v1.1-cicd` и симуляцию ошибки `Deploy`).
+2. **Jenkins** (`http://localhost:8085/job/RIOT-CICD/`):
+   - **Configure**: `Pipeline script from SCM` → Git URL `https://github.com/Fooggyyyy/RIOT4Course.git`, ветка `*/main`, `Jenkinsfile`, **Poll SCM** `H/2 * * * *`;
+   - **Stage View**:
+     - `#1`, `#4`, `#6`, `#7` — зелёные сборки (все 6 этапов, в Console Output видны версии инструментов, 48 тестов, `docker build`, `docker image inspect`, `minikube image load`, `kubectl set image`, `rollout status`, артефакты `.trx`);
+     - `#2` — **красный `Test`** (эксперимент с ошибкой теста): `Package` и `Deploy` пропущены (`skipped due to earlier failure(s)`), образ `delivery-server:2` не создан;
+     - `#5` — **красный `Deploy`** (эксперимент с неверным именем Deployment `riot-server-invalid`): `Checkout → Package` зелёные, `Deploy` падает с `NotFound`;
+   - **Живой запуск на защите:** нажать **Build Now** в `RIOT-CICD` (~2 минуты) → после завершения выполнить `kubectl describe deployment riot-server -n delivery | Select-String "Image:"` и убедиться, что тег образа обновился до нового `BUILD_NUMBER`.
+
+#### Шаг 5. Как повторить эксперимент с обновлением кода или ошибкой (если попросит преподаватель)
+
+- **Обновление приложения:** поменять строку `Version = "1.1-cicd"` в `Server/Server/Program.cs` (например, на `"1.2-demo"`) → `git add Server/Server/Program.cs` → `git commit -m "demo: bump version"` → `git push origin main` → дождаться автозапуска Poll SCM (до 2 мин) или нажать **Build Now** → проверить `Invoke-RestMethod http://127.0.0.1:18080/api/config/mode`.
+- **Ошибка теста:** временно поменять ожидаемое значение в `Server/Docker.Tests/AppModeSettingsTests.cs` → `git commit` + `git push` → **Build Now** → показать, что `Test` красный, а `Package`/`Deploy` не запускаются → вернуть `"kubernetes"`, снова `commit` + `push` → зелёная сборка.
 
 ### Сравнение ручного и автоматизированного развёртывания
 
