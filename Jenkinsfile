@@ -10,7 +10,7 @@ pipeline {
         IMAGE_NAME     = 'delivery-server'
         IMAGE_TAG      = "${env.BUILD_NUMBER}"
         K8S_NAMESPACE  = 'delivery'
-        DEPLOYMENT     = 'riot-server-invalid'
+        DEPLOYMENT     = 'riot-server'
         CONTAINER_NAME = 'server'
     }
 
